@@ -1,9 +1,9 @@
 const flatten = require('../../utils/flatten')
 
-// const geom2 = require('../../geometries/geom2')
+const geom2 = require('../../geometries/geom2')
 const geom3 = require('../../geometries/geom3')
 
-// const scissionGeom2 = require('./scissionGeom2')
+const scissionGeom2 = require('./scissionGeom2')
 const scissionGeom3 = require('./scissionGeom3')
 
 /**
@@ -33,8 +33,7 @@ const scission = (...objects) => {
   if (objects.length === 0) throw new Error('wrong number of arguments')
 
   const results = objects.map((object) => {
-    // if (path2.isA(object)) return path2.transform(matrix, object)
-    // if (geom2.isA(object)) return geom2.transform(matrix, object)
+    if (geom2.isA(object)) return scissionGeom2(object)
     if (geom3.isA(object)) return scissionGeom3(object)
     return object
   })
